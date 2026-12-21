@@ -1,0 +1,25 @@
+# PyCharm
+.idea/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtualno okruženje
+.venv/
+venv/
+
+# Lokalna baza i logovi
+db.sqlite3
+*.log
+
+# Uploadovani i sakupljeni statički fajlovi
+media/
+staticfiles/
+
+# Env varijable
+.env
+
+# Fajlovi operativnog sistema
+.DS_Store
+Thumbs.db
