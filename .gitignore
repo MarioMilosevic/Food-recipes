@@ -23,3 +23,7 @@ staticfiles/
 # Fajlovi operativnog sistema
 .DS_Store
 Thumbs.db
+
+
+#Textualni fajlovi
+*.txt
