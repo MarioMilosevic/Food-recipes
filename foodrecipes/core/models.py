@@ -20,6 +20,9 @@ class Recipe(models.Model):
     # thumbnail = models.ImageField()
     # ingredients
 
+    def __str__(self) -> str:
+        return self.title
+
 
 # class RecipeImage(models.Model):
 #     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)

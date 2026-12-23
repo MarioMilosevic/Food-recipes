@@ -14,11 +14,9 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from core.views.home import home
 from django.contrib import admin
 from django.urls import path
-from core.views.home import home
-
-
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -28,3 +26,23 @@ urlpatterns = [
 # home -> prikazuje listu recepata
 # stranicu kategorije
 # stranicu tog izabranog recepta
+
+# Doručak
+#
+# Glavna jela
+#
+# Supe i čorbe
+#
+# Salate
+#
+# Deserti
+#
+# Predjela i grickalice
+#
+# Testenine i rižoto
+#
+# Brzi obroci (do 30 min)
+#
+# Vegetarijanska jela
+#
+# Pića i smutiji
