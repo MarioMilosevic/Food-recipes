@@ -1,6 +1,12 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-Categories
+    Categories page
+{% endblock %}
+
+{% block content %}
+    {% for category in categories %}
+        <a href="{% url "single_category_page" id=category.id %}">{{ category.name }}</a>
+    {% endfor %}
 {% endblock %}
 

@@ -5,5 +5,9 @@
 {% endblock %}
 
 {% block content %}
-OVDJE TREBAM DA PRIKAZEM SADRZAJ
+    <h1>{{ recipe.title }}</h1>
+    <p>{{ recipe.description }}</p>
+    <p>Category: {{ recipe.category }}</p>
+    <p>Time to prepare: {{ recipe.time_to_prepare }} min</p>
+    <p>Number of portions: {{ recipe.number_of_portions }}</p>
 {% endblock %}

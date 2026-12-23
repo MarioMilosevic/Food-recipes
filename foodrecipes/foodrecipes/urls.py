@@ -14,17 +14,15 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from core.views.recipe import get_all_recipes, get_single_recipe
+from core.views.recipe import get_all_recipes, get_single_recipe,get_recipes_per_category_id
+from core.views.categories import get_categories
 from django.contrib import admin
 from django.urls import path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', get_all_recipes, name='home'),
-    path('recipe/<str:slug>', get_single_recipe, name='recipe_page')
+    path('', get_all_recipes, name='home_page'),
+    path('recipe/<str:slug>', get_single_recipe, name='recipe_page'),
+    path('categories', get_categories, name='categories_page'),
+    path('category/<int:id>', get_recipes_per_category_id, name='single_category_page')
 ]
-
-# home -> prikazuje listu recepata
-# stranicu kategorije
-# stranicu tog izabranog recepta
-
