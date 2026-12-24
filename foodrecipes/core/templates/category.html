@@ -1,9 +1,18 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-    Single category page
+    Category page
 {% endblock %}
 
 {% block content %}
-    OVDJE IDU recepti izabrane kategorije
+
+    {% for recipe in recipes %}
+        <h2>{{ recipe.title }}</h2>
+        <p>{{ recipe.description }}</p>
+        <p>Time to prepare: {{ recipe.time_to_prepare }} minutes</p>
+        <p>Number of portions: {{ recipe.number_of_portions }}</p>
+        <a href="{% url 'recipe_page' slug=recipe.slug %}">Check out this recipe</a>
+    {% empty %}
+        <p>No recipes found</p>
+    {% endfor %}
 {% endblock %}

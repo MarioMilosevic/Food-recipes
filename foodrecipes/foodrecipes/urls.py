@@ -24,5 +24,5 @@ urlpatterns = [
     path('', get_all_recipes, name='home_page'),
     path('recipe/<str:slug>', get_single_recipe, name='recipe_page'),
     path('categories', get_categories, name='categories_page'),
-    path('category/<int:id>', get_recipes_per_category_id, name='single_category_page')
+    path('category/<int:id>', get_recipes_per_category_id, name='single_category_page'),
 ]

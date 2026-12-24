@@ -19,8 +19,7 @@ def get_single_recipe(request, slug):
 
 def get_recipes_per_category_id(request, id):
     try:
-        recipes = Recipe.objects.get(category_id=id)
-        print("ovo me ovdjena zanima",recipes)
+        recipes = Recipe.objects.filter(category_id=id)
         return render(request, 'category.html', {"recipes": recipes})
     except Recipe.DoesNotExist:
         return HttpResponseNotFound("These recipes don't exist")
