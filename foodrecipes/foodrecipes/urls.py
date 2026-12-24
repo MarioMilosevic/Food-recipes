@@ -17,7 +17,9 @@ Including another URLconf
 from core.views.recipe import get_all_recipes, get_single_recipe,get_recipes_per_category_id
 from core.views.categories import get_categories
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, re_path
+from django.views.static import serve
+from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,4 +27,7 @@ urlpatterns = [
     path('recipe/<str:slug>', get_single_recipe, name='recipe_page'),
     path('categories', get_categories, name='categories_page'),
     path('category/<int:id>', get_recipes_per_category_id, name='single_category_page'),
+    re_path(r'^media/(?P<path>.*)$', serve, {
+        'document_root': settings.MEDIA_ROOT,
+    })
 ]

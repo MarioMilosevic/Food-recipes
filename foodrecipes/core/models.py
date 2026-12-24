@@ -27,10 +27,7 @@ class Recipe(models.Model):
     time_to_prepare = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(600)])
     number_of_portions = models.IntegerField(validators=[MinValueValidator(1)])
     difficulty = models.CharField(max_length=7, choices=DifficultyOptions.choices, default=DifficultyOptions.MEDIUM)
-
-    # thumbnail = models.ImageField()
-
-    # TODO: Metoda clean() ne dozvoljava recept sa težinom 'laka' kome priprema traje duže od 120 minuta
+    thumbnail = models.ImageField(upload_to="recipes/", blank=True)
 
     def clean(self):
         if self.difficulty is None:
@@ -55,6 +52,9 @@ class Ingredient(models.Model):
     def __str__(self) -> str:
         return self.name
 
-# class RecipeImage(models.Model):
-#     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)
-#     image
+class RecipeImage(models.Model):
+    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name="images")
+    image = models.ImageField(upload_to="recipes/gallery")
+
+    def __str__(self) -> str:
+        return f"Slika za {self.recipe.title}"
