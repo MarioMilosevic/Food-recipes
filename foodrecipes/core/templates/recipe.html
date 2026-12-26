@@ -1,13 +1,38 @@
 {% extends "layout.html" %}
 
-{% block title %}
-    Single recipe
-{% endblock %}
+{% block title %}{{ recipe.title }}{% endblock %}
 
 {% block content %}
-    <h1>{{ recipe.title }}</h1>
-    <p>{{ recipe.description }}</p>
-    <p>Category: {{ recipe.category }}</p>
-    <p>Time to prepare: {{ recipe.time_to_prepare }} min</p>
-    <p>Number of portions: {{ recipe.number_of_portions }}</p>
+<style>
+  .recipe { max-width: 760px; margin: 0 auto; padding: 24px 16px; font-family: system-ui, sans-serif; line-height: 1.6; }
+  .recipe-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+  .recipe h1 { font-family: Georgia, serif; font-size: 2.25rem; line-height: 1.2; margin: 24px 0 8px; }
+  .recipe-description { font-size: 1.1rem; margin: 0 0 24px; }
+  .recipe-info { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0 0 32px; padding: 16px 0; border-block: 2px solid #5b7f3b; }
+  .recipe-info dt { font-size: .85rem; opacity: .7; }
+  .recipe-info dd { margin: 0; font-weight: 600; }
+  .recipe-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .recipe-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+</style>
+
+<article class="recipe">
+  {% if recipe.thumbnail %}
+    <img class="recipe-cover" src="{{ recipe.thumbnail.url }}" alt="{{ recipe.title }}">
+  {% endif %}
+
+  <h1>{{ recipe.title }}</h1>
+  <p class="recipe-description">{{ recipe.description }}</p>
+
+  <dl class="recipe-info">
+    <div><dt>Category</dt><dd>{{ recipe.category }}</dd></div>
+    <div><dt>Time to prepare</dt><dd>{{ recipe.time_to_prepare }} min</dd></div>
+    <div><dt>Portions</dt><dd>{{ recipe.number_of_portions }}</dd></div>
+  </dl>
+
+  <div class="recipe-gallery">
+    {% for slika in recipe.images.all %}
+      <img src="{{ slika.image.url }}" alt="{{ recipe.title }}">
+    {% endfor %}
+  </div>
+</article>
 {% endblock %}
