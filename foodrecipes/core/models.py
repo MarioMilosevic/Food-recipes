@@ -2,6 +2,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
+from core.helpers.image_compressor import ImageCompressor
+
 
 class DifficultyOptions(models.TextChoices):
     EASY = "easy", "Easy"
@@ -39,6 +41,10 @@ class Recipe(models.Model):
                 "difficulty": "Recipe cannot be easy if it takes over 120 minutes to prepare"
             })
 
+    def save(self, *args, **kwargs):
+        ImageCompressor().compress_field(self.thumbnail)
+        super().save(*args, **kwargs)
+
     def __str__(self) -> str:
         return self.title
 
@@ -58,3 +64,7 @@ class RecipeImage(models.Model):
 
     def __str__(self) -> str:
         return f"Slika za {self.recipe.title}"
+
+    def save(self, *args, **kwargs):
+        ImageCompressor().compress_field(self.image)
+        super().save(*args, **kwargs)

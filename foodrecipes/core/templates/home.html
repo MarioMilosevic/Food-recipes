@@ -8,12 +8,15 @@
 {% block content %}
     <h1>Home Page</h1>
     {% for recipe in recipes %}
-        <li style="border-bottom:1px solid black">
+        <div style="border-bottom:1px solid black; display: flex; gap: 12px">
+        <img src="{{ recipe.thumbnail.url }}" style="width: 300px; margin-top: 40px" />
+        <div style="display: flex; flex-direction: column; gap: 4px">
             <h3>{{ recipe.title }}</h3>
             <p>{{ recipe.description }}</p>
             <p>Time to prepare: {{ recipe.time_to_prepare }} minutes</p>
             <p>Number of portions: {{ recipe.number_of_portions }}</p>
         <a href="{% url 'recipe_page' slug=recipe.slug %}">Check out this recipe</a>
-        </li>
+        </div>
+        </div>
     {% endfor %}
 {% endblock %}
