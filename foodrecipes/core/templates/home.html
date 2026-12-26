@@ -1,22 +1,40 @@
-{% extends 'layout.html' %}
+{% extends "layout.html" %}
 
-{% block title %}
-    Home page
-{% endblock %}
-
+{% block title %}Home page{% endblock %}
 
 {% block content %}
-    <h1>Home Page</h1>
-    {% for recipe in recipes %}
-        <div style="border-bottom:1px solid black; display: flex; gap: 12px">
-        <img src="{{ recipe.thumbnail.url }}" style="width: 300px; margin-top: 40px" />
-        <div style="display: flex; flex-direction: column; gap: 4px">
-            <h3>{{ recipe.title }}</h3>
-            <p>{{ recipe.description }}</p>
-            <p>Time to prepare: {{ recipe.time_to_prepare }} minutes</p>
-            <p>Number of portions: {{ recipe.number_of_portions }}</p>
+<style>
+  .home { max-width: 760px; margin: 0 auto; padding: 24px 16px; font-family: system-ui, sans-serif; line-height: 1.6; }
+  .home h1, .home h2 { font-family: Georgia, serif; line-height: 1.2; }
+  .home h2 { font-size: 1.4rem; margin: 0 0 4px; }
+  .recipe-row { display: flex; gap: 20px; padding: 24px 0; border-bottom: 2px solid #5b7f3b; }
+  .recipe-row img { width: 240px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; flex-shrink: 0; align-self: flex-start; }
+  .recipe-row p { margin: 0 0 8px; }
+  .recipe-meta { font-size: .9rem; opacity: .7; }
+  .recipe-row a { color: #5b7f3b; font-weight: 600; }
+  @media (max-width: 560px) {
+    .recipe-row { flex-direction: column; }
+    .recipe-row img { width: 100%; }
+  }
+</style>
+
+<div class="home">
+  <h1>Recipes</h1>
+
+  {% for recipe in recipes %}
+    <article class="recipe-row">
+      {% if recipe.thumbnail %}
+        <img src="{{ recipe.thumbnail.url }}" alt="{{ recipe.title }}">
+      {% endif %}
+      <div>
+        <h2>{{ recipe.title }}</h2>
+        <p>{{ recipe.description }}</p>
+        <p class="recipe-meta">Time to prepare: {{ recipe.time_to_prepare }} min<br>Portions: {{ recipe.number_of_portions }}</p>
         <a href="{% url 'recipe_page' slug=recipe.slug %}">Check out this recipe</a>
-        </div>
-        </div>
-    {% endfor %}
+      </div>
+    </article>
+  {% empty %}
+    <p>There are no recipes yet.</p>
+  {% endfor %}
+</div>
 {% endblock %}

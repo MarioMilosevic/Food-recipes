@@ -30,8 +30,8 @@
   </dl>
 
   <div class="recipe-gallery">
-    {% for slika in recipe.images.all %}
-      <img src="{{ slika.image.url }}" alt="{{ recipe.title }}">
+    {% for image in recipe.images.all %}
+      <img src="{{ image.image.url }}" alt="{{ recipe.title }}">
     {% endfor %}
   </div>
 </article>

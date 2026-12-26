@@ -1,4 +1,10 @@
-    <nav style="display: flex; justify-items: center; gap: 20px">
-        <a href="{% url 'home_page' %}">Homepage</a>
-        <a href="{% url 'categories_page' %}">Categories</a>
-    </nav>
+<style>
+  .site-nav { display: flex; justify-content: center; gap: 32px; padding: 16px; border-bottom: 2px solid #5b7f3b; font-family: system-ui, sans-serif; }
+  .site-nav a { color: inherit; text-decoration: none; font-weight: 600; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: #5b7f3b; text-decoration: underline; }
+</style>
+
+<nav class="site-nav">
+  <a href="{% url 'home_page' %}">Homepage</a>
+  <a href="{% url 'categories_page' %}">Categories</a>
+</nav>
